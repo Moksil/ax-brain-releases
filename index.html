@@ -100,6 +100,18 @@ h3{font-size:44px;line-height:1.15;letter-spacing:-.035em;font-weight:780;max-wi
 .chat span{border:1px solid var(--line);background:var(--card);padding:8px 12px;color:var(--soft)}
 .chat span em{font-style:normal;color:var(--red)}
 
+/* grow */
+.grow{margin-top:56px;align-items:start}
+.grow .ask{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.4;padding-top:14px;border-top:2px solid var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ans{border:1px solid var(--line);padding:22px 24px;background:var(--card)}
+.ans.on{border-color:var(--ink);border-left:3px solid var(--red)}
+.ans .when{font-size:13px;color:var(--faint);margin-bottom:10px}
+.ans .say{color:var(--faint);line-height:1.6}
+.ans.on .say{color:var(--ink)}
+.ans .src{margin-top:14px;font-size:13px;color:var(--faint)}
+.ans .src em{font-style:normal;color:var(--red)}
+
 /* graph */
 .graph{display:grid;grid-template-columns:3fr 9fr;gap:56px;align-items:end}
 .shot{border:1px solid var(--line);background:#fff;overflow:hidden}
@@ -129,6 +141,7 @@ footer{padding:0 0 40px}
 .small{font-size:13px;color:var(--faint);display:flex;justify-content:space-between}
 
 @media (max-width:900px){
+  .pair{grid-template-columns:1fr;gap:16px}
   .wrap{padding:0 20px}
   .top nav a:not(:last-child){display:none}
   .hero{grid-template-columns:1fr;gap:56px;padding:48px 0 64px}
@@ -157,13 +170,13 @@ footer{padding:0 0 40px}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#"><img src="assets/icon.png" alt="">차곡 노트</a>
-    <nav><a href="#how">하는 일</a><a href="#newbie">신입</a><a href="#facts">알아 둘 것</a><a href="#get">받기</a></nav>
+    <nav><a href="#how">하는 일</a><a href="#grow">쓸수록</a><a href="#newbie">신입</a><a href="#facts">알아 둘 것</a><a href="#get">받기</a></nav>
   </header>
 
   <div class="hero">
     <div>
       <h1>메모는<br>그냥 쓰세요.<span>정리는<br>AI가 해요.</span></h1>
-      <p class="lede"><span class="s">회의 메모, 부탁받은 일, 읽은 문서.</span> <span class="s">써 두기만 하면 제자리에 정리되고, 관련된 사람과 일에 이어져요.</span> <span class="s">AI에게 처음부터 다시 설명할 일이 줄어들어요.</span></p>
+      <p class="lede"><span class="s">회의 메모, 부탁받은 일, 읽은 문서.</span> <span class="s">써 두기만 하면 제자리에 정리되고, 관련된 사람과 일에 이어져요.</span> <span class="s">쓸수록 AI가 내 일을 알게 돼서, 업무를 꿰고 있는 동료처럼 답해요.</span></p>
       <div class="get" id="get-top">
         <a class="btn" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Mac용 받기</a>
         <a class="btn alt" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Windows용 받기</a>
@@ -227,6 +240,32 @@ footer{padding:0 0 40px}
         <h4>묻는다</h4>
         <p><span class="s">메모 옆에서 바로.</span> <span class="s">대화는 이어서.</span></p>
         <div class="thing chat"><q>김 대리가 뭐 달라고 했지?</q><span>금요일까지 부스 도면이요. <em>12.15 회의 메모</em></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grow">
+  <div class="wrap">
+    <div class="row">
+      <h2>쓸수록</h2>
+      <div class="body">
+        <h3>메모가 쌓이면, AI가 내 일을 알아요.</h3>
+        <p><span class="s">메모 한 장 한 장이 AI가 아는 맥락이 돼요.</span> <span class="s">맥락은 복리처럼 불어나서, 같은 질문에도 석&nbsp;달 뒤엔 내 업무를 꿰는 전문가처럼 답해요.</span></p>
+      </div>
+    </div>
+    <div class="row grow">
+      <p class="ask">“다음 주 박람회 준비, 뭐부터 하면 돼?”</p>
+      <div class="pair">
+        <div class="ans">
+          <p class="when">쓰기 시작한 날</p>
+          <p class="say"><span class="s">어떤 박람회인지, 누구와 같이 준비하는지 알려 주시면 도와드릴게요.</span></p>
+        </div>
+        <div class="ans on">
+          <p class="when">메모 300장이 쌓인 석&nbsp;달 뒤</p>
+          <p class="say"><span class="s">김 대리가 금요일까지 부스&nbsp;도면을 기다리고 있어요.</span> <span class="s">전시팀 예산이 남았는지부터 확인하세요.</span> <span class="s">작년엔 부스 배치 때문에 일정이 밀렸어요.</span></p>
+          <p class="src">근거 <em>12.15 회의 메모</em> · <em>전시팀 예산</em> · <em>작년 박람회 회고</em></p>
+        </div>
       </div>
     </div>
   </div>
