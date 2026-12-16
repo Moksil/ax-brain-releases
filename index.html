@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>차곡 노트</title>
+<meta name="description" content="메모는 그냥 쓰세요. 분류하고 잇는 건 AI가 해요. Mac·Windows 메모 앱, 무료 베타.">
+<meta property="og:title" content="차곡 노트">
+<meta property="og:description" content="메모는 그냥 쓰세요. 분류하고 잇는 건 AI가 해요. Mac·Windows 메모 앱, 무료 베타.">
+<meta property="og:image" content="https://moksil.github.io/ax-brain-releases/assets/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{
+  --paper:#fbfaf6; --ink:#17160f; --soft:#5d5a50; --faint:#8d897c;
+  --rule:#cfdcef; --line:#e4e1d6; --red:#cf3b2c; --card:#ffffff; --shade:rgba(23,22,15,.07);
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#121210; --ink:#efebe1; --soft:#aaa597; --faint:#7d796e;
+    --rule:#26304a; --line:#2b2a25; --red:#e5574a; --card:#1c1b18; --shade:rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{font-size:17px;line-height:1.6;word-break:keep-all}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.brand img{width:28px;height:28px}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:56px;padding:88px 0 96px;align-items:center}
+h1{font-size:64px;line-height:1.04;letter-spacing:-.045em;font-weight:800}
+h1 span{display:block;color:var(--faint);font-weight:700}
+.lede{margin-top:32px;max-width:24em;font-size:19px;color:var(--soft)}
+.get{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:14px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:16px;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:hover{background:var(--red);color:#fff;box-shadow:none}
+.note{margin-top:16px;font-size:14px;color:var(--faint);max-width:30em}
+
+/* index card */
+.card{background:var(--card);position:relative;box-shadow:0 1px 0 var(--line),0 18px 40px -18px var(--shade);border:1px solid var(--line)}
+.ruled{background-image:linear-gradient(var(--card) 0 0),repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);background-size:100% 46px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 0,0 18px}
+.ruled::before{content:"";position:absolute;left:0;right:0;top:45px;height:2px;background:var(--red)}
+.memo{padding:12px 22px 22px;font-size:16px;line-height:28px}
+.memo .when{font-family:var(--mono);font-size:12px;color:var(--faint);height:34px;line-height:22px}
+.memo p{margin-top:6px}
+
+/* desk: memo -> drawer */
+.desk{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center}
+.desk .memo{transform:rotate(-2.2deg)}
+.arrow{color:var(--red)}
+.drawer{display:flex;flex-direction:column;gap:0}
+.tab{display:flex;justify-content:space-between;align-items:baseline;padding:11px 16px;border:1px solid var(--line);border-bottom:none;background:var(--card);font-size:14px;color:var(--faint);margin-left:calc(var(--i) * 14px)}
+.tab b{font-weight:600;color:var(--soft)}
+.tab.on{color:var(--ink);border-top:2px solid var(--red)}
+.tab.on b{color:var(--ink)}
+.tab small{font-family:var(--mono);font-size:12px}
+.links{border:1px solid var(--line);background:var(--card);padding:14px 16px;font-size:14px;color:var(--soft);margin-left:calc(var(--i) * 14px)}
+.links ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.links li::before{content:"↳ ";color:var(--red)}
+.links li{color:var(--ink)}
+.desk figcaption{grid-column:1/-1;margin-top:26px;font-size:14px;color:var(--faint)}
+
+/* section scaffolding: label column + body */
+section{border-top:1px solid var(--line);padding:96px 0}
+.row{display:grid;grid-template-columns:3fr 9fr;gap:56px}
+.row > h2{font-size:15px;font-weight:700;letter-spacing:-.01em;padding-top:12px}
+h3{font-size:44px;line-height:1.15;letter-spacing:-.035em;font-weight:780;max-width:16em}
+.body p{margin-top:20px;max-width:34em;color:var(--soft)}
+
+/* flow */
+.flow{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--ink)}
+.step{position:relative;padding-right:28px}
+.step::before{content:"";display:block;width:9px;height:9px;background:var(--paper);border:1.5px solid var(--ink);border-radius:50%;margin:10px 0 26px}
+.step:first-child::before{background:var(--red);border-color:var(--red)}
+.step h4{font-size:26px;letter-spacing:-.03em;font-weight:780}
+.step p{font-size:15px;color:var(--soft);margin-top:8px;max-width:15em}
+.thing{margin-top:22px;font-size:13px}
+.thing.raw{font-family:var(--mono);color:var(--soft);line-height:1.7;border-left:2px solid var(--red);padding-left:12px}
+.para{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.para span{padding:7px 10px;border:1px solid var(--line);color:var(--faint)}
+.para span.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+.net{width:100%;max-width:220px;height:auto;color:var(--ink)}
+.chat{display:flex;flex-direction:column;gap:6px;max-width:230px}
+.chat q{quotes:none;align-self:flex-end;background:var(--ink);color:var(--paper);padding:8px 12px}
+.chat span{border:1px solid var(--line);background:var(--card);padding:8px 12px;color:var(--soft)}
+.chat span em{font-style:normal;color:var(--red)}
+
+/* graph */
+.graph{display:grid;grid-template-columns:3fr 9fr;gap:56px;align-items:end}
+.shot{border:1px solid var(--line);background:#fff;overflow:hidden}
+.shot img{width:100%}
+.cap{font-size:14px;color:var(--faint);margin-top:14px}
+
+/* newbies */
+.shelf{margin-top:56px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.shelf img{width:100%;max-width:1240px;margin:0 auto;clip-path:inset(2px 2px 2px 2px)}
+.asks{margin-top:40px;display:grid;grid-template-columns:3fr 9fr;gap:56px}
+.asks ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.asks li{font-size:19px;letter-spacing:-.02em;font-weight:600;line-height:1.4;border-top:2px solid var(--ink);padding-top:14px}
+.asks li small{display:block;font-size:14px;font-weight:400;color:var(--faint);letter-spacing:0;margin-top:8px}
+
+/* facts */
+dl{display:grid;grid-template-columns:minmax(0,13em) 1fr;border-top:2px solid var(--ink)}
+dt,dd{padding:20px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+dd{color:var(--soft)}
+dd b{color:var(--ink);font-weight:600}
+
+/* foot */
+footer{padding:0 0 40px}
+.end{display:grid;grid-template-columns:3fr 9fr;gap:56px;align-items:start}
+.end img{width:72px;height:72px}
+.end h3{font-size:36px}
+.small{font-size:13px;color:var(--faint);display:flex;justify-content:space-between}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .top nav a:not(:last-child){display:none}
+  .hero{grid-template-columns:1fr;gap:56px;padding:48px 0 64px}
+  h1{font-size:46px}
+  .lede{font-size:17px}
+  .desk{grid-template-columns:1fr;gap:6px}
+  .arrow{transform:rotate(90deg);justify-self:center;width:40px}
+  .desk .memo{transform:rotate(-1.2deg)}
+  section{padding:64px 0}
+  .row,.graph,.asks,.end{grid-template-columns:1fr;gap:16px}
+  .row > h2{padding-top:0}
+  h3{font-size:30px}
+  .flow{grid-template-columns:1fr;margin-top:40px}
+  .flow::before{top:0;bottom:0;left:4px;right:auto;width:1px;height:auto}
+  .step{padding:0 0 40px 28px}
+  .step::before{position:absolute;left:0;top:0;margin:4px 0 0}
+  .asks ol{grid-template-columns:1fr;gap:18px}
+  dl{grid-template-columns:1fr}
+  dt{border-bottom:none;padding-bottom:0}
+  dd{padding-top:4px}
+  .small{flex-direction:column;gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">차곡 노트</a>
+    <nav><a href="#how">하는 일</a><a href="#newbie">신입</a><a href="#facts">알아 둘 것</a><a href="#get">받기</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>메모는<br>그냥 쓰세요.<span>꽂는 건<br>AI가 해요.</span></h1>
+      <p class="lede">회의 메모, 부탁받은 일, 읽은 문서. 써 두기만 하면 제자리에 꽂히고, 관련된 사람과 일에 이어져요. AI에게 처음부터 다시 설명할 일이 줄어들어요.</p>
+      <div class="get" id="get-top">
+        <a class="btn" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Mac용 받기</a>
+        <a class="btn alt" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Windows용 받기</a>
+      </div>
+      <p class="note">무료 베타. Windows에서 파란 경고 창이 뜨면 [추가 정보] → [실행]을 눌러 주세요.</p>
+    </div>
+
+    <figure class="desk" aria-label="메모 한 장이 분류되고 연결되는 모습">
+      <article class="card ruled memo">
+        <div class="when">12.15 화 · 회의</div>
+        <p>박람회 부스 배치 다시 보기.<br>김 대리 — 금요일까지 도면 달라고 함.<br>전시팀 예산 남은 것 확인.</p>
+      </article>
+      <svg class="arrow" viewBox="0 0 64 24" width="64" height="24" aria-hidden="true"><path d="M2 12h56M48 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="drawer">
+        <div class="tab on" style="--i:0"><b>프로젝트</b><small>박람회 운영계획</small></div>
+        <div class="tab" style="--i:1"><b>영역</b><small>12</small></div>
+        <div class="tab" style="--i:2"><b>자료</b><small>48</small></div>
+        <div class="tab" style="--i:3"><b>보관</b><small>130</small></div>
+        <div class="links" style="--i:3">이어진 곳
+          <ul><li>김 대리</li><li>전시팀</li><li>박람회 운영계획</li></ul>
+        </div>
+      </div>
+      <figcaption>쓴 건 왼쪽 한 장뿐이에요. 오른쪽은 AI가 했어요.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="row">
+      <h2>하는 일</h2>
+      <div class="body">
+        <h3>쓰고 나면 네 번 일이 일어나요.</h3>
+        <p>AI는 내가 이미 쓰는 Claude 구독이나 Codex 로그인으로 돌아요. 따로 API 키를 사지 않아도 돼요.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <h4>쓴다</h4>
+        <p>형식 없이, 떠오르는 대로.</p>
+        <div class="thing raw">김 대리 — 금요일까지<br>도면. 전시팀 예산?</div>
+      </div>
+      <div class="step">
+        <h4>꽂힌다</h4>
+        <p>PARA 네 칸 중 맞는 곳으로.</p>
+        <div class="thing para"><span class="on">프로젝트</span><span>영역</span><span>자료</span><span>보관</span></div>
+      </div>
+      <div class="step">
+        <h4>이어진다</h4>
+        <p>사람·조직·프로젝트끼리.</p>
+        <div class="thing">
+          <svg class="net" viewBox="0 0 220 96" aria-label="메모가 사람, 조직, 프로젝트에 이어진 그림">
+            <g stroke="currentColor" stroke-width="1"><line x1="40" y1="48" x2="160" y2="16"/><line x1="40" y1="48" x2="160" y2="48"/><line x1="40" y1="48" x2="160" y2="80"/></g>
+            <rect x="26" y="38" width="28" height="20" fill="var(--red)"/>
+            <g fill="var(--paper)" stroke="currentColor"><circle cx="160" cy="16" r="5"/><circle cx="160" cy="48" r="5"/><circle cx="160" cy="80" r="5"/></g>
+            <g font-size="12" fill="currentColor" font-family="inherit"><text x="172" y="20">김 대리</text><text x="172" y="52">전시팀</text><text x="172" y="84">박람회</text></g>
+          </svg>
+        </div>
+      </div>
+      <div class="step">
+        <h4>묻는다</h4>
+        <p>메모 옆에서 바로. 대화는 이어서.</p>
+        <div class="thing chat"><q>김 대리가 뭐 달라고 했지?</q><span>금요일까지 부스 도면이요. <em>12.15 회의 메모</em></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap graph">
+    <div class="body">
+      <h3 style="font-size:32px">쌓일수록 지도가 돼요.</h3>
+      <p>메모 하나하나가 점이고, 이어진 게 선이에요. 질문하면 AI가 이 지도를 따라가서 필요한 메모를 찾아 읽어요.</p>
+    </div>
+    <figure>
+      <div class="shot"><img src="assets/graph.png" alt="메모 수백 개가 점과 선으로 이어진 지식 지도 화면"></div>
+      <figcaption class="cap">지식 지도. 색은 PARA 칸이에요.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="newbie">
+  <div class="wrap row">
+    <h2>처음 켜면</h2>
+    <div class="body">
+      <h3>신입 여섯이 나를 알아 가요.</h3>
+      <p>처음엔 아무것도 몰라요. 핵심 질문 몇 개로 내가 하는 일을 배우고, 모르는 이름이 나오면 물어봐요. 평소엔 자리에서 조용히 있어요.</p>
+    </div>
+  </div>
+  <div class="shelf"><img src="assets/chars.png" alt="신입 캐릭터 여섯: 말풍선, 쪽지, 구름, 자석, 세모, 떡 모양"></div>
+  <div class="wrap asks">
+    <span></span>
+    <ol>
+      <li>“요즘 가장 바쁜 일이 뭐예요?”<small>첫날, 핵심 질문</small></li>
+      <li>“여기서 김 대리는 누구예요?”<small>모르는 이름이 나왔을 때</small></li>
+      <li>“이 메모, 박람회 일 맞죠?”<small>어디 꽂을지 헷갈릴 때</small></li>
+    </ol>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="wrap row">
+    <h2>알아 둘 것</h2>
+    <dl>
+      <dt>파일은 내 PC에</dt><dd>메모는 평범한 마크다운(.md) 파일이에요. 옵시디언처럼 다른 편집기로 열어도 되고, 앱을 지워도 남아요.</dd>
+      <dt>원본은 그대로</dt><dd>AI는 <b>내가 쓴 메모를 고치지 않아요.</b> AI가 만든 메모에는 표시가 붙어요.</dd>
+      <dt>AI 연결</dt><dd>쓰고 있는 Claude 구독이나 Codex 로그인 중 하나.</dd>
+      <dt>돌아가는 곳</dt><dd>Mac, Windows. 휴대폰은 아직이에요.</dd>
+      <dt>값</dt><dd>무료 베타. 새 버전은 앱 안에서 바로 받아요.</dd>
+      <dt id="get">받기</dt><dd><div class="get" style="margin-top:0"><a class="btn" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Mac (dmg)</a><a class="btn alt" href="https://github.com/Moksil/ax-brain-releases/releases/latest">Windows (exe)</a></div><p class="note">Windows 경고 창이 뜨면 [추가 정보] → [실행]. 아직 서명 전이라 그래요.</p></dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap small"><span>차곡 노트 · Chagok Note</span><span>무료 베타</span></div>
+</footer>
+</body>
+</html>
