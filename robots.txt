@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+
+# robots.txt는 도메인 뿌리에 있을 때만 읽힌다. github.io 아래 저장소 주소에서는 읽히지 않으므로
+# 관리자 화면을 검색에서 빼는 일은 그 페이지의 <meta name="robots" content="noindex"> 가 맡는다.
