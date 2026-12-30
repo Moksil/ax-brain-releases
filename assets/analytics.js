@@ -3,7 +3,6 @@
 (() => {
   const ID = "G-KPFY87Q4XD";
   const KEY = "chagok-no-analytics";
-  const PATH = "/ax-brain-releases/";
 
   const refused = () => {
     try {
@@ -21,7 +20,8 @@
     for (const pair of document.cookie.split("; ")) {
       const name = pair.split("=")[0];
       if (!/^_ga(_|$)/.test(name)) continue;
-      for (const path of [PATH, "/"]) document.cookie = `${name}=; path=${path}; max-age=0`;
+      // GA는 쿠키를 도메인 단위로 둔다. 도메인을 함께 적어야 지워진다.
+      document.cookie = `${name}=; path=/; domain=${location.hostname}; max-age=0`;
     }
   };
 
@@ -38,17 +38,23 @@
     },
   };
 
+  if (refused()) forget();
   if (!ID || window.chagokStats.state() !== "on" || location.hostname !== "moksil.github.io") return;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
   }
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+  });
   gtag("js", new Date());
   gtag("config", ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    cookie_path: PATH,
     cookie_expires: 60 * 60 * 24 * 400,
     cookie_update: false,
   });
